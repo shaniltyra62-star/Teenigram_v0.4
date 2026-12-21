@@ -150,15 +150,20 @@ class _NewChatScreenState extends State<NewChatScreen> {
                   trailing: widget.group
                       ? Checkbox(value: picked, onChanged: null)
                       : null,
-                  onTap: () {
-                    if (widget.addContact) return _addContact(p);
-                    if (!widget.group) return _startDirect(p);
-                    setState(
-                      () => picked
-                          ? _picked.remove(p['id'])
-                          : _picked[p['id']] = _name(p),
-                    );
-                  },
+              onTap: () {
+  if (widget.addContact) {
+    _addContact(p);
+    return;
+  }
+  if (!widget.group) {
+    _startDirect(p);
+    return;
+  }
+  setState(
+    () => picked
+        ? _picked.remove(p['id'])
+        : _picked[p['id']] = _name(p),
+  );
                 );
               },
             ),
